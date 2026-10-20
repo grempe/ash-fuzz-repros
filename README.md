@@ -22,25 +22,25 @@ plain `Plug.Router` driven with `Plug.Test` (no server).
 ## Versions
 
 Every direct dependency is pinned to the newest exact release in `mix.exs`
-(checked 2026-10-15). "Found on" is the release each library was at when the
+(checked 2026-10-20). "Found on" is the release each library was at when the
 bugs were found and filed; the links in the sections below point at those
 releases.
 
 | Library | Pinned | Found on |
 |---|---|---|
 | ash | 3.36.1 | 3.33.3 |
-| ash_postgres | 2.14.5 | 2.13.1 |
-| ash_sql | 0.8.2 | 0.7.3 |
+| ash_postgres | 2.15.1 | 2.13.1 |
+| ash_sql | 0.8.3 | 0.7.3 |
 | ash_json_api | 1.7.1 | 1.7.1 |
 | ash_graphql | 1.12.0 | 1.11.0 |
 | ash_lua | 0.2.3 | 0.2.2 |
-| ash_ai | 1.2.0 | 1.0.3 |
+| ash_ai | 1.3.0 | 1.0.3 |
 | absinthe | 1.12.0 | 1.12.0 |
 | absinthe_plug | 1.5.10 | 1.5.10 |
 | ecto | 3.14.2 | 3.14.2 |
 | ecto_sql | 3.14.0 | 3.14.0 |
 | postgrex | 0.22.4 | 0.22.4 |
-| spark | 2.7.6 | 2.7.2 |
+| spark | 2.7.8 | 2.7.2 |
 | lua | 1.0.2 | 1.0.2 |
 | Elixir / OTP | 1.20.1 / 29 | 1.20.1 / 29 |
 | PostgreSQL | 18.6 | 18.6 |
@@ -547,7 +547,7 @@ Status (2026-10-04): filed as
 our fix in [ash_postgres#877](https://github.com/ash-project/ash_postgres/pull/877).
 On 2026-10-04 the maintainer closed both without a code change, advising that
 the check be written with `~S()` or similar so it is handled literally. Still
-reproduces on ash_postgres 2.14.5; all four bug tests passed against the PR
+reproduces on ash_postgres 2.15.1; all four bug tests passed against the PR
 branch. Checked on 2.14.2: `~S(a ~ '^\d{4}$')` is the same string as the one in
 this test and still stores U+007F; doubling the backslash inside the sigil,
 `~S(b ~ '^\\d{4}$')`, stores the intended constraint, accepts `"1234"` and

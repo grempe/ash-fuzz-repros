@@ -30,18 +30,18 @@ defmodule Repro.MixProject do
   defp deps do
     [
       {:ash, "== 3.36.1"},
-      {:ash_postgres, "== 2.14.5"},
-      {:ash_sql, "== 0.8.2"},
+      {:ash_postgres, "== 2.15.1"},
+      {:ash_sql, "== 0.8.3"},
       {:ash_json_api, "== 1.7.1"},
       {:ash_graphql, "== 1.12.0"},
       {:ash_lua, "== 0.2.3"},
-      {:ash_ai, "== 1.2.0"},
+      {:ash_ai, "== 1.3.0"},
       {:absinthe, "== 1.12.0"},
       {:absinthe_plug, "== 1.5.10"},
       {:ecto, "== 3.14.2"},
       {:ecto_sql, "== 3.14.0"},
       {:postgrex, "== 0.22.4"},
-      {:spark, "== 2.7.6"},
+      {:spark, "== 2.7.8"},
       {:lua, "== 1.0.2"},
       {:plug, "== 1.20.3"},
       {:jason, "== 1.4.5"}
