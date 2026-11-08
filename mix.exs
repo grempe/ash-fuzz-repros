@@ -29,19 +29,19 @@ defmodule Repro.MixProject do
   # verified against. See README.md for the versions the bugs were found on.
   defp deps do
     [
-      {:ash, "== 3.36.1"},
-      {:ash_postgres, "== 2.15.1"},
-      {:ash_sql, "== 0.8.3"},
-      {:ash_json_api, "== 1.7.1"},
-      {:ash_graphql, "== 1.12.0"},
+      {:ash, "== 3.37.3"},
+      {:ash_postgres, "== 2.15.2"},
+      {:ash_sql, "== 0.8.8"},
+      {:ash_json_api, "== 1.8.0"},
+      {:ash_graphql, "== 1.13.0"},
       {:ash_lua, "== 0.2.3"},
-      {:ash_ai, "== 1.3.0"},
+      {:ash_ai, "== 1.5.1"},
       {:absinthe, "== 1.12.0"},
       {:absinthe_plug, "== 1.5.10"},
-      {:ecto, "== 3.14.2"},
+      {:ecto, "== 3.14.3"},
       {:ecto_sql, "== 3.14.0"},
       {:postgrex, "== 0.22.4"},
-      {:spark, "== 2.7.8"},
+      {:spark, "== 2.7.9"},
       {:lua, "== 1.0.2"},
       {:plug, "== 1.20.3"},
       {:jason, "== 1.4.5"}

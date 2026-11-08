@@ -5,8 +5,13 @@ defmodule Repro.AshJsonApi.ListValuedQueryParamsTest do
   assumes strings or maps, so the router raises (a 500). The route's own
   hrefSchema types these parameters, but includes and page params are read
   before it is validated. `sort[]=title` is validated and answers 400.
+
+  Fixed in ash_json_api 1.8.0 (ash-project/ash_json_api#457). The bug tests pass on the pinned release and are
+  kept as regression checks; `signature:` records how they used to fail.
   """
   use Repro.Case, async: false
+
+  @moduletag fixed_in: "ash_json_api 1.8.0"
 
   @bug "ash_json_api/list-valued-query-params-crash"
   @signature ["FunctionClauseError", "String.split/3"]

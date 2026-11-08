@@ -7,9 +7,9 @@ and it fails for exactly the reason documented below. Once a release fixes a
 bug, the pin moves to that release, the test is tagged `fixed_in:` and it is
 kept as a passing regression check. `mix repros.check` verifies both.
 
-All 22 bugs were filed upstream on 2026-09-15. As of 2026-10-04, 17 are fixed in
-a release, 4 are fixed on the upstream default branch but not released, and 1
-is open, with a fix proposed. A 23rd bug, ash_postgres/migration-sql-not-escaped,
+All 22 bugs were filed upstream on 2026-09-15. As of 2026-11-08, 19 are fixed in
+a release and 3 are fixed on the upstream default branch but not released
+(absinthe, and the Elixir change that also fixes the Ecto bug). A 23rd bug, ash_postgres/migration-sql-not-escaped,
 was found on 2026-09-30 while generating migrations (not by fuzzing), filed on
 2026-10-01 with a fix, and closed on 2026-10-04 with the fix deferred to
 ash_postgres 3.0 as a breaking change; it still reproduces. The table under [Bugs](#bugs) has the status of each.
@@ -22,25 +22,25 @@ plain `Plug.Router` driven with `Plug.Test` (no server).
 ## Versions
 
 Every direct dependency is pinned to the newest exact release in `mix.exs`
-(checked 2026-10-20). "Found on" is the release each library was at when the
+(checked 2026-11-08). "Found on" is the release each library was at when the
 bugs were found and filed; the links in the sections below point at those
 releases.
 
 | Library | Pinned | Found on |
 |---|---|---|
-| ash | 3.36.1 | 3.33.3 |
-| ash_postgres | 2.15.1 | 2.13.1 |
-| ash_sql | 0.8.3 | 0.7.3 |
-| ash_json_api | 1.7.1 | 1.7.1 |
-| ash_graphql | 1.12.0 | 1.11.0 |
+| ash | 3.37.3 | 3.33.3 |
+| ash_postgres | 2.15.2 | 2.13.1 |
+| ash_sql | 0.8.8 | 0.7.3 |
+| ash_json_api | 1.8.0 | 1.7.1 |
+| ash_graphql | 1.13.0 | 1.11.0 |
 | ash_lua | 0.2.3 | 0.2.2 |
-| ash_ai | 1.3.0 | 1.0.3 |
+| ash_ai | 1.5.1 | 1.0.3 |
 | absinthe | 1.12.0 | 1.12.0 |
 | absinthe_plug | 1.5.10 | 1.5.10 |
-| ecto | 3.14.2 | 3.14.2 |
+| ecto | 3.14.3 | 3.14.2 |
 | ecto_sql | 3.14.0 | 3.14.0 |
 | postgrex | 0.22.4 | 0.22.4 |
-| spark | 2.7.8 | 2.7.2 |
+| spark | 2.7.9 | 2.7.2 |
 | lua | 1.0.2 | 1.0.2 |
 | Elixir / OTP | 1.20.1 / 29 | 1.20.1 / 29 |
 | PostgreSQL | 18.6 | 18.6 |
@@ -96,12 +96,12 @@ The migrations in `priv/repo/migrations` were generated with
 | ash_postgres/nul-byte-in-text | ash-project/ash_postgres | a NUL byte in text is an unconverted `Postgrex.Error` | test/ash_postgres/nul_byte_in_text_test.exs | fixed in ash_postgres 2.14.0 | [#854](https://github.com/ash-project/ash_postgres/issues/854) |
 | ash_postgres/integer-past-64-bits-unconverted | ash-project/ash_postgres | an integer outside the `bigint` range is an unconverted `DBConnection.EncodeError` | test/ash_postgres/integer_past_64_bits_test.exs | fixed in ash_postgres 2.14.0 | [#853](https://github.com/ash-project/ash_postgres/issues/853) |
 | ash_postgres/migration-sql-not-escaped | ash-project/ash_postgres | the migration generator writes raw SQL into Elixir string literals unescaped, so `\d` in a check constraint reaches Postgres as U+007F | test/ash_postgres/migration_sql_not_escaped_test.exs | closed upstream; fix deferred to ash_postgres 3.0, docs in [#880](https://github.com/ash-project/ash_postgres/pull/880); reproduces | [#876](https://github.com/ash-project/ash_postgres/issues/876) |
-| ash_json_api/list-valued-query-params-crash | ash-project/ash_json_api | `include[]`, `fields[post][]`, `page[]` and `page[limit][]` raise | test/ash_json_api/list_valued_query_params_test.exs | fixed on main, unreleased | [#456](https://github.com/ash-project/ash_json_api/issues/456) |
+| ash_json_api/list-valued-query-params-crash | ash-project/ash_json_api | `include[]`, `fields[post][]`, `page[]` and `page[limit][]` raise | test/ash_json_api/list_valued_query_params_test.exs | fixed in ash_json_api 1.8.0 | [#456](https://github.com/ash-project/ash_json_api/issues/456) |
 | ash_graphql/null-boolean-filter-crash | ash-project/ash_graphql | `{and: null}`, `{or: null}`, `{not: null}`, `{not: []}` and a two-element `not` crash | test/ash_graphql/null_boolean_filter_test.exs | fixed in ash_graphql 1.12.0 | [#472](https://github.com/ash-project/ash_graphql/issues/472) |
 | ash_graphql/negative-page-size-complexity | ash-project/ash_graphql | a negative page size crashes complexity analysis | test/ash_graphql/negative_page_size_complexity_test.exs | fixed in ash_graphql 1.12.0 | [#471](https://github.com/ash-project/ash_graphql/issues/471) |
-| ash_graphql/unrendered-invalid-filter-value | ash-project/ash_graphql | `InvalidFilterValue` has no GraphQL rendering | test/ash_graphql/unrendered_invalid_filter_value_test.exs | fixed on main, unreleased | [#473](https://github.com/ash-project/ash_graphql/issues/473) |
+| ash_graphql/unrendered-invalid-filter-value | ash-project/ash_graphql | `InvalidFilterValue` has no GraphQL rendering | test/ash_graphql/unrendered_invalid_filter_value_test.exs | fixed in ash_graphql 1.13.0 | [#473](https://github.com/ash-project/ash_graphql/issues/473) |
 | ash_graphql/zero-page-size-unrendered | ash-project/ash_graphql | `first: 0` / `last: 0` is an unrendered error | test/ash_graphql/zero_page_size_test.exs | fixed in ash_graphql 1.12.0 | [#474](https://github.com/ash-project/ash_graphql/issues/474) |
-| absinthe/lone-surrogate-escape-leaks-argument-error | absinthe-graphql/absinthe | `"\ud800"` and a surrogate pair escape leak Erlang's `ArgumentError` text | test/absinthe/lone_surrogate_escape_test.exs | open, fix proposed | [#1458](https://github.com/absinthe-graphql/absinthe/issues/1458) |
+| absinthe/lone-surrogate-escape-leaks-argument-error | absinthe-graphql/absinthe | `"\ud800"` and a surrogate pair escape leak Erlang's `ArgumentError` text | test/absinthe/lone_surrogate_escape_test.exs | fixed on main, unreleased | [#1458](https://github.com/absinthe-graphql/absinthe/issues/1458) |
 | ash_lua/returned-error-table-converted-only-at-top-level | ash-project/ash_lua | a returned error table keeps nested Lua tuples | test/ash_lua/nested_error_table_test.exs | fixed in ash_lua 0.2.3 | [#17](https://github.com/ash-project/ash_lua/issues/17) |
 | ash_lua/host-exception-leaks-to-script | ash-project/ash_lua | a host exception before dispatch reaches the script verbatim | test/ash_lua/host_exception_leaks_to_script_test.exs | fixed in ash_lua 0.2.3 | [#16](https://github.com/ash-project/ash_lua/issues/16) |
 | ash_lua/action-input-merged-under-query-controls | ash-project/ash_lua | action `input` is merged under the query controls | test/ash_lua/action_input_merged_under_controls_test.exs | fixed in ash_lua 0.2.3 | [#15](https://github.com/ash-project/ash_lua/issues/15) |
@@ -547,7 +547,7 @@ Status (2026-10-04): filed as
 our fix in [ash_postgres#877](https://github.com/ash-project/ash_postgres/pull/877).
 On 2026-10-04 the maintainer closed both without a code change, advising that
 the check be written with `~S()` or similar so it is handled literally. Still
-reproduces on ash_postgres 2.15.1; all four bug tests passed against the PR
+reproduces on ash_postgres 2.15.2; all four bug tests passed against the PR
 branch. Checked on 2.14.2: `~S(a ~ '^\d{4}$')` is the same string as the one in
 this test and still stores U+007F; doubling the backslash inside the sigil,
 `~S(b ~ '^\\d{4}$')`, stores the intended constraint, accepts `"1234"` and
@@ -625,11 +625,10 @@ longer than 4096 bytes. Migrations generated before a fix keep the altered SQL.
 
 ### ash_json_api/list-valued-query-params-crash
 
-Status (2026-09-22): fixed on main by our
+Status (2026-11-08): fixed in ash_json_api 1.8.0 by our
 [ash_json_api#457](https://github.com/ash-project/ash_json_api/pull/457) (commit
-`7c7d25f`, merged 2026-09-22); issue closed. Not released: reproduces on
-ash_json_api 1.7.1, which is still the newest release. All four bug tests pass
-against main.
+`7c7d25f`, merged 2026-09-22); issue closed. All four bug tests pass on the
+pinned release.
 
 Trigger: `GET /posts?include[]=comments`, `GET /posts?fields[post][]=title`,
 `GET /posts?page[]=1` and `GET /posts?page[limit][]=1`. The query string
@@ -760,11 +759,10 @@ turns the 500 into the unrendered error above.
 
 ### ash_graphql/unrendered-invalid-filter-value
 
-Status (2026-09-22): fixed on main by our
+Status (2026-11-08): fixed in ash_graphql 1.13.0 by our
 [ash_graphql#477](https://github.com/ash-project/ash_graphql/pull/477) (commit
-`329b5d1`, merged 2026-09-22); issue closed. Not released: reproduces on
-ash_graphql 1.12.0, which is still the newest release. Both bug tests pass
-against main.
+`329b5d1`, merged 2026-09-22); issue closed. Both bug tests pass on the pinned
+release.
 
 Trigger: `getPost(id: "not-a-uuid")` or
 `listPosts(filter: {id: {eq: "not-a-uuid"}})`.
@@ -829,9 +827,11 @@ building the page options.
 
 ### absinthe/lone-surrogate-escape-leaks-argument-error
 
-Status (2026-09-21): open; reproduces on absinthe 1.12.0. A fix is proposed in
-[absinthe#1460](https://github.com/absinthe-graphql/absinthe/pull/1460); both
-bug tests pass against its head `2067bdb`.
+Status (2026-11-08): fixed on main by
+[absinthe#1460](https://github.com/absinthe-graphql/absinthe/pull/1460) (commit
+`74af95b`, merged 2026-10-27); issue closed. Not released: reproduces on
+absinthe 1.12.0, which is still the newest release. Both bug tests passed
+against the PR head `2067bdb`.
 
 Trigger: any document with a string literal containing an escaped lone
 surrogate, for example `{ echo(value: "a\\ud800b") }`, or an escaped surrogate
@@ -1226,8 +1226,8 @@ identical.
 
 Status (2026-09-21): fixed on main by commit
 [`2f09141`](https://github.com/elixir-lang/elixir/commit/2f091416b42cc4b2fbc9cdaf706ca75dd7af7f5a);
-issue closed. Not on the v1.20 branch and not in a release (the newest tag is
-v1.20.4); reproduces on Elixir 1.20.1.
+issue closed. Not on the v1.20 branch and not in a release (checked 2026-11-08: the
+newest tag, v1.20.5, does not contain it); reproduces on Elixir 1.20.1.
 
 Trigger: `Macro.to_string({Foo, :cache, ["a", []]})`.
 

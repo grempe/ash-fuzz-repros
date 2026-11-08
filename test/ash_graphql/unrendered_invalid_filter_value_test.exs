@@ -4,8 +4,13 @@ defmodule Repro.AshGraphql.UnrenderedInvalidFilterValueTest do
   `AshGraphql.Error` implementation, so `getPost(id: "not-a-uuid")` and
   `listPosts(filter: {id: {eq: "not-a-uuid"}})` answer "Something went wrong"
   instead of an `invalid_filter_value` error.
+
+  Fixed in ash_graphql 1.13.0 (ash-project/ash_graphql#477). The bug tests pass on the pinned release and are
+  kept as regression checks; `signature:` records how they used to fail.
   """
   use Repro.Case, async: false
+
+  @moduletag fixed_in: "ash_graphql 1.13.0"
 
   @bug "ash_graphql/unrendered-invalid-filter-value"
   @signature ["AshGraphql.Error not implemented", "Ash.Error.Query.InvalidFilterValue"]
